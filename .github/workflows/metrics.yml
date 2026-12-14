@@ -1,0 +1,42 @@
+name: Refresh profile dashboard
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/metrics.yml"
+      - "metrics/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate SVG from GitHub API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node metrics/update.mjs "$RUNNER_TEMP/dashboard.svg"
+      - name: Publish dashboard to separate metrics branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin profile-metrics
+          git worktree add --detach "$RUNNER_TEMP/profile-metrics" FETCH_HEAD
+          cp "$RUNNER_TEMP/dashboard.svg" "$RUNNER_TEMP/profile-metrics/dashboard.svg"
+          cd "$RUNNER_TEMP/profile-metrics"
+          git add dashboard.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh GitHub dashboard"
+            git push origin HEAD:refs/heads/profile-metrics
+          fi
