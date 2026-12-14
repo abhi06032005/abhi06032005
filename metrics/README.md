@@ -6,3 +6,5 @@
 - The external Komarev image counts requests/page hits from when counting begins; it is not a unique visitor counter. GitHub proxies/caches images. No visitor identity is available.
 - The existing contribution animation remains on its own output branch. No automated updates to main.
 - To trigger an immediate refresh after merging, use Actions → Refresh profile dashboard → Run workflow.
+
+- The recent activity panel shows up to eight public pull requests ordered by latest update; it is not an exhaustive event feed. The displayed state is current as of refresh.
