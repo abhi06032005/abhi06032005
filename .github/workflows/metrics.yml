@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -35,9 +36,21 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/profile-metrics" FETCH_HEAD
           cp "$RUNNER_TEMP/dashboard.svg" "$RUNNER_TEMP/profile-metrics/dashboard.svg"
           cp "$RUNNER_TEMP/activity.svg" "$RUNNER_TEMP/profile-metrics/activity.svg"
+          cp "$RUNNER_TEMP/github-metrics.svg" "$RUNNER_TEMP/github-streak.svg" "$RUNNER_TEMP/profile-metrics/"
+          (
           cd "$RUNNER_TEMP/profile-metrics"
-          git add dashboard.svg activity.svg
+          git add dashboard.svg activity.svg github-metrics.svg github-streak.svg
           if ! git diff --cached --quiet; then
             git commit -m "Refresh GitHub dashboard"
             git push origin HEAD:refs/heads/profile-metrics
+          fi
+          )
+      - name: Refresh clickable README activity list
+        run: |
+          git pull --ff-only origin main
+          node metrics/update-readme.mjs README.md "$RUNNER_TEMP/activity.md"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh recent public PR activity"
+            git push origin HEAD:main
           fi

@@ -8,3 +8,5 @@
 - To trigger an immediate refresh after merging, use Actions → Refresh profile dashboard → Run workflow.
 
 - The recent activity panel shows up to eight public pull requests ordered by latest update; it is not an exhaustive event feed. The displayed state is current as of refresh.
+
+- The minimal README uses a clickable PR list and theme-aware stats/streak SVGs. After merge, the scheduled workflow also commits only the generated activity block to main when it changes. A non-fast-forward push fails rather than overwriting other edits.
