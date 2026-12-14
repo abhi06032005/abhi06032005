@@ -51,3 +51,22 @@ export function renderDashboard(data) {
   text(28,763,"Activity counts cover the past year, as visible to the API. Repo totals include public forks; stars and language counts exclude forks.",11);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 790" width="1040" height="790" role="img"><title>GitHub activity dashboard</title><g font-family="Arial, sans-serif">'+parts.join("")+'</g></svg>\n';
 }
+
+export function renderActivity(rows,updated) {
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+  const trim=(s,n)=>Array.from(s).length>n?Array.from(s).slice(0,n-1).join("")+"…":s;
+  const height=78+Math.max(1,rows.length)*54;
+  const parts=['<rect x="1" y="1" width="1038" height="'+(height-2)+'" rx="18" fill="#091722" stroke="#284351"/>',
+    '<text x="28" y="32" fill="#5eead4" font-size="16" font-weight="700">LATEST PUBLIC PULL REQUESTS</text>',
+    '<text x="28" y="54" fill="#a7bdc9" font-size="12">'+esc(updated?"Updated "+updated+" UTC":"Awaiting first successful refresh")+'</text>'];
+  rows.forEach((r,i)=>{
+    const y=73+i*54,color=r.state==="MERGED"?"#c4b5fd":r.state==="OPEN"?"#5eead4":"#fda4af";
+    parts.push('<rect x="28" y="'+y+'" width="984" height="47" rx="8" fill="#102936"/>',
+      '<text x="42" y="'+(y+18)+'" font-size="12" font-weight="700" fill="'+color+'">'+esc(r.state)+'</text>',
+      '<text x="132" y="'+(y+18)+'" font-size="13" font-weight="600" fill="#e2edf0">'+esc(trim(r.repo+" #"+r.number,83))+'</text>',
+      '<text x="921" y="'+(y+18)+'" font-size="12" fill="#a7bdc9">'+esc(r.date)+'</text>',
+      '<text x="132" y="'+(y+35)+'" font-size="13" fill="#a7bdc9">'+esc(trim(r.title,100))+'</text>');
+  });
+  if(!rows.length)parts.push('<text x="28" y="105" font-size="14" fill="#a7bdc9">'+(updated?"No public pull requests found.":"Recent public pull requests will appear here.")+'</text>');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="'+height+'" viewBox="0 0 1040 '+height+'" role="img"><title>Recent public pull requests</title><g font-family="Arial,sans-serif">'+parts.join("")+'</g></svg>\n';
+}

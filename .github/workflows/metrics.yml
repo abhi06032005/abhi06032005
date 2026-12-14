@@ -34,8 +34,9 @@ jobs:
           git fetch origin profile-metrics
           git worktree add --detach "$RUNNER_TEMP/profile-metrics" FETCH_HEAD
           cp "$RUNNER_TEMP/dashboard.svg" "$RUNNER_TEMP/profile-metrics/dashboard.svg"
+          cp "$RUNNER_TEMP/activity.svg" "$RUNNER_TEMP/profile-metrics/activity.svg"
           cd "$RUNNER_TEMP/profile-metrics"
-          git add dashboard.svg
+          git add dashboard.svg activity.svg
           if ! git diff --cached --quiet; then
             git commit -m "Refresh GitHub dashboard"
             git push origin HEAD:refs/heads/profile-metrics
