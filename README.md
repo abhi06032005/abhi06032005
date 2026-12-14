@@ -22,6 +22,7 @@ ______________________________________________________________________
 
 <!--START_SECTION:activity-->
 
+1. 🎉 Merged PR [#4](https://github.com/abhi06032005/abhi06032005/pull/4) in [abhi06032005/abhi06032005](https://github.com/abhi06032005/abhi06032005)
 1. 🎉 Merged PR [#3](https://github.com/abhi06032005/abhi06032005/pull/3) in [abhi06032005/abhi06032005](https://github.com/abhi06032005/abhi06032005)
 1. 🎉 Merged PR [#2](https://github.com/abhi06032005/abhi06032005/pull/2) in [abhi06032005/abhi06032005](https://github.com/abhi06032005/abhi06032005)
 1. 🎉 Merged PR [#1](https://github.com/abhi06032005/abhi06032005/pull/1) in [abhi06032005/abhi06032005](https://github.com/abhi06032005/abhi06032005)
@@ -30,6 +31,7 @@ ______________________________________________________________________
 1. 🎉 Merged PR [#4](https://github.com/abhi06032005/europass-cv-generator/pull/4) in [abhi06032005/europass-cv-generator](https://github.com/abhi06032005/europass-cv-generator)
 1. 🎉 Merged PR [#3](https://github.com/abhi06032005/europass-cv-generator/pull/3) in [abhi06032005/europass-cv-generator](https://github.com/abhi06032005/europass-cv-generator)
 1. 🎉 Merged PR [#2](https://github.com/abhi06032005/europass-cv-generator/pull/2) in [abhi06032005/europass-cv-generator](https://github.com/abhi06032005/europass-cv-generator)
+1. 🎉 Merged PR [#1](https://github.com/abhi06032005/europass-cv-generator/pull/1) in [abhi06032005/europass-cv-generator](https://github.com/abhi06032005/europass-cv-generator)
 
 <!--END_SECTION:activity-->
 
