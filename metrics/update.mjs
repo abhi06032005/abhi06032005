@@ -1,7 +1,7 @@
 import {writeFileSync} from "node:fs";
-import {renderDashboard,renderActivity} from "./render.mjs";
+import {renderDashboard} from "./render.mjs";
 import {dirname,join} from "node:path";
-import {activityMarkdown,simpleStats,streakStats} from "./minimal.mjs";
+import {simpleStats,streakStats} from "./minimal.mjs";
 const login="abhi06032005";
 const token=process.env.GH_TOKEN;
 if(!token)throw Error("GH_TOKEN missing");
@@ -48,13 +48,7 @@ if(i>=0&&days[i].date===today&&!days[i].contributionCount)i--;
 while(i>=0&&days[i].contributionCount>0){current++;i--}
 const data={repos:total,stars:original.reduce((sum,r)=>sum+r.stargazerCount,0),followers:profile.user.followers.totalCount,contributions:cal.totalContributions,commits:c.totalCommitContributions,prs:c.totalPullRequestContributions,issues:c.totalIssueContributions,reviews:c.totalPullRequestReviewContributions,merged:profile.merged.issueCount,currentStreak:current,longestStreak:longest,activeDays:days.filter(d=>d.contributionCount>0).length,weeks:cal.weeks,languages:[...languageMap].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),languageTotal:[...languageMap.values()].reduce((a,b)=>a+b,0),updated:new Date().toISOString().slice(0,16).replace("T"," ")};
 
-// Only publish public PRs; show latest updates first.
-const activityQuery=`query($q:String!){search(query:$q,type:ISSUE,first:10){nodes{... on PullRequest{title number state updatedAt repository{nameWithOwner isPrivate} author{login}}}}}`;
-const activity=await query(activityQuery,{q:"author:"+login+" is:pr is:public sort:updated-desc"});
-const recent=activity.search.nodes.filter(n=>n?.repository&&!n.repository.isPrivate&&n.author?.login===login).map(n=>({title:n.title,number:n.number,state:n.state,date:n.updatedAt.slice(0,10),repo:n.repository.nameWithOwner}));
 const output=process.argv[2]||"dashboard.svg";
 writeFileSync(output,renderDashboard(data));
-writeFileSync(join(dirname(output),"activity.svg"),renderActivity(recent,data.updated));
 writeFileSync(join(dirname(output),"github-metrics.svg"),simpleStats(data));
 writeFileSync(join(dirname(output),"github-streak.svg"),streakStats(data));
-writeFileSync(join(dirname(output),"activity.md"),activityMarkdown(recent));
